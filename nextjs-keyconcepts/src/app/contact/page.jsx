@@ -10,6 +10,8 @@ import { api, endpoints } from '@/lib/api'
 import { trackFormSubmission } from '@/lib/analytics'
 import { ALL_COUNTRIES } from '@/data/countries'
 import { CountryPhoneInput } from '@/components/country-phone-input'
+import { isCaptchaError, TextCaptcha, useTextCaptcha } from '@/components/text-captcha'
+import { showInfoModal } from '@/components/info-modal'
 
 function AnimatedCounter({
   value,
@@ -90,6 +92,8 @@ function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [selectedCountry, setSelectedCountry] = useState(ALL_COUNTRIES[0])
   const [phoneError, setPhoneError] = useState('')
+  const [captchaError, setCaptchaError] = useState('')
+  const captcha = useTextCaptcha()
 
   const validatePhone = (phoneNum, country = selectedCountry) => {
     if (!phoneNum) return ''
@@ -112,7 +116,13 @@ function ContactPage() {
       }
     }
 
+    if (!captcha.captchaId || !captcha.captchaText.trim()) {
+      setCaptchaError('Please enter the characters shown in the image.')
+      return
+    }
+
     console.log('Form submission started...') // Debug log
+    setCaptchaError('')
     setIsSubmitting(true)
     try {
       const fullPhone = `${selectedCountry.code} ${formData.phone.trim()}`
@@ -135,6 +145,8 @@ function ContactPage() {
         subject: formData.service || 'General Inquiry',
         approximateBudget: budgetVal,
         message: `${formData.message}${formData.company ? `\nCompany: ${formData.company}` : ''}${formData.phone ? `\nPhone: ${fullPhone}` : ''}${budgetVal ? `\nApproximate Budget: ${budgetVal}` : ''}`,
+        captchaId: captcha.captchaId,
+        captchaText: captcha.captchaText.trim(),
       })
 
       console.log('API response:', res) // Debug log
@@ -153,12 +165,26 @@ function ContactPage() {
         message: '',
       })
       setPhoneError('')
+      setCaptchaError('')
+      captcha.refresh()
 
-      // Show success message
-      alert('Message sent successfully!')
+      showInfoModal('Message sent successfully!', {
+        title: 'Message sent',
+        variant: 'success',
+      })
     } catch (error) {
-      console.error('Error submitting contact form:', error)
-      alert('Failed to send message. Please try again.')
+      console.warn('Error submitting contact form:', error?.message || error)
+      const validationFailed = String(error?.message || '').toLowerCase().includes('validation failed')
+      if (isCaptchaError(error)) {
+        setCaptchaError(error.message)
+        captcha.refresh()
+      } else if (!validationFailed) {
+        captcha.refresh()
+      }
+      showInfoModal(error?.message || 'Failed to send message. Please try again.', {
+        title: 'Message not sent',
+        variant: 'error',
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -455,6 +481,23 @@ function ContactPage() {
                         placeholder="Describe your project, what you're trying to solve, your timeline, and any specific requirements you have. The more detail, the better we can help..."
                       />
                     </div>
+                    <TextCaptcha
+                      id="contact-captcha"
+                      svg={captcha.svg}
+                      value={captcha.captchaText}
+                      onChange={(text) => {
+                        captcha.setCaptchaText(text)
+                        if (captchaError) setCaptchaError('')
+                      }}
+                      onRefresh={() => {
+                        setCaptchaError('')
+                        captcha.refresh()
+                      }}
+                      loading={captcha.loading}
+                      loadError={captcha.loadError}
+                      error={captchaError}
+                      disabled={isSubmitting}
+                    />
                     <div className="flex justify-center">
                       <motion.button
                         type="submit"
@@ -464,7 +507,7 @@ function ContactPage() {
                         whileTap={{
                           scale: 0.98,
                         }}
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || captcha.loading || !captcha.captchaId || !captcha.captchaText.trim()}
                         className="group cursor-pointer px-8 py-4 bg-gradient-to-r from-[#f1592a] to-[#ff7a45] text-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (

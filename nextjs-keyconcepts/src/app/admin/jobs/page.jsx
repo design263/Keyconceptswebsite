@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner'
 import '@/styles/theme.css'
 import { api, endpoints } from '@/lib/api'
+import { showConfirmModal } from '@/components/info-modal'
 import { AdminCustomSelect, inputCls } from '../components/AdminCustomSelect'
 import { AdminTable } from '../components/AdminTable'
 
@@ -725,7 +726,11 @@ export default function AdminJobsPage() {
                 <button
                   title="Delete Job"
                   onClick={async () => {
-                    if (!window.confirm(`Are you sure you want to delete "${job.title}"?`)) return
+                    const confirmed = await showConfirmModal(
+                      `Are you sure you want to delete "${job.title}"?`,
+                      { title: 'Delete job' }
+                    )
+                    if (!confirmed) return
                     try {
                       const res = await api.delete(`${endpoints.JOBS}/${job._id}`, token)
                       toast.success(res?.message || 'Job deleted successfully')

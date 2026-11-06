@@ -116,6 +116,7 @@ export const endpoints = {
   
   // Applications
   APPLICATIONS: '/applications',
+  CAPTCHA: '/captcha',
   APPLICATION_FILTER_OPTIONS: '/applications/filter-options',
   APPLICATION_BY_ID: (id) => `/applications/${id}`,
   APPLICATION_STATUS: (id) => `/applications/${id}/status`,

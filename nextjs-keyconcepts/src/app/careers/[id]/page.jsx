@@ -445,6 +445,7 @@ import { useState, useEffect } from 'react'
 import { api, endpoints } from '@/lib/api'
 import { shareContent } from '@/lib/shareContent'
 import { submitJobApplication, validateResumeFile } from '@/lib/submitJobApplication'
+import { isCaptchaError, TextCaptcha, useTextCaptcha } from '@/components/text-captcha'
 import { ALL_COUNTRIES } from '@/data/countries'
 
 function JobDetailPage({ params }) {
@@ -466,6 +467,8 @@ function JobDetailPage({ params }) {
   })
   const [selectedCountry, setSelectedCountry] = useState(countries[0])
   const [phoneError, setPhoneError] = useState('')
+  const [captchaError, setCaptchaError] = useState('')
+  const captcha = useTextCaptcha(isModalOpen)
 
   const handlePhoneChange = (e) => {
     const val = e.target.value.replace(/\D/g, '')
@@ -592,6 +595,11 @@ function JobDetailPage({ params }) {
       return
     }
 
+    if (!captcha.captchaId || !captcha.captchaText.trim()) {
+      setCaptchaError('Please enter the characters shown in the image.')
+      return
+    }
+
     setIsSubmitting(true)
     try {
       const fullPhone = `${selectedCountry.code} ${applicationForm.phone.trim()}`
@@ -602,9 +610,12 @@ function JobDetailPage({ params }) {
         phone: fullPhone,
         coverLetter: applicationForm.coverLetter,
         resumeFile,
+        captchaId: captcha.captchaId,
+        captchaText: captcha.captchaText,
       })
 
       if (response?.alreadyApplied) {
+        captcha.refresh()
         setSubmissionFeedback({
           type: 'in_progress',
           title: 'Application In Progress',
@@ -624,6 +635,8 @@ function JobDetailPage({ params }) {
       setSelectedCountry(countries[0])
       setPhoneError('')
       setResumeFile(null)
+      setCaptchaError('')
+      captcha.refresh()
 
       setTimeout(() => {
         setIsModalOpen(false)
@@ -640,6 +653,7 @@ function JobDetailPage({ params }) {
         ))
 
       if (isAlreadyApplied) {
+        captcha.refresh()
         setSubmissionFeedback({
           type: 'in_progress',
           title: 'Application In Progress',
@@ -649,6 +663,12 @@ function JobDetailPage({ params }) {
         })
       } else {
         console.warn('Error submitting application:', error?.message || error)
+        if (isCaptchaError(error)) {
+          setCaptchaError(error.message)
+          captcha.refresh()
+        } else if (!String(error?.message || '').toLowerCase().includes('validation failed')) {
+          captcha.refresh()
+        }
         setSubmissionFeedback({
           type: 'error',
           title: 'Submission Notice',
@@ -1051,6 +1071,26 @@ function JobDetailPage({ params }) {
                     </div>
                   </div>
 
+                  <div className="mt-6">
+                    <TextCaptcha
+                      id="job-apply-captcha"
+                      svg={captcha.svg}
+                      value={captcha.captchaText}
+                      onChange={(text) => {
+                        captcha.setCaptchaText(text)
+                        if (captchaError) setCaptchaError('')
+                      }}
+                      onRefresh={() => {
+                        setCaptchaError('')
+                        captcha.refresh()
+                      }}
+                      loading={captcha.loading}
+                      loadError={captcha.loadError}
+                      error={captchaError}
+                      disabled={isSubmitting}
+                    />
+                  </div>
+
                   {/* Action buttons — stacked on mobile, side-by-side on sm+ */}
                   <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                     <button
@@ -1065,7 +1105,7 @@ function JobDetailPage({ params }) {
                     </button>
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || captcha.loading || !captcha.captchaId || !captcha.captchaText.trim()}
                       className="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#f1592a] to-[#ff7a45] hover:from-[#ff7a45] hover:to-[#f1592a] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#f1592a] transition-all shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? 'Submitting...' : 'Submit Application'}

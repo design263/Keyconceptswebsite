@@ -1,6 +1,8 @@
 'use client'
 
 import { createContext, useContext, useState } from 'react'
+import { CareerModal } from '../components/career-modal'
+
 const CareerModalContext = createContext(void 0)
 function CareerModalProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -15,6 +17,7 @@ function CareerModalProvider({ children }) {
       }}
     >
       {children}
+      <CareerModal isOpen={isOpen} onClose={closeModal} />
     </CareerModalContext.Provider>
   )
 }

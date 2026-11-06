@@ -5,6 +5,7 @@ import { X, Mail, Phone, User, FileText, Briefcase, Upload, Clock, CheckCircle, 
 import { useState, useEffect } from 'react'
 import { api, endpoints } from '@/lib/api'
 import { ALL_COUNTRIES } from '@/data/countries'
+import { isCaptchaError, TextCaptcha, useTextCaptcha } from '@/components/text-captcha'
 
 const countries = ALL_COUNTRIES;
 
@@ -24,6 +25,8 @@ function CareerModal({ isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submissionFeedback, setSubmissionFeedback] = useState(null)
+  const [captchaError, setCaptchaError] = useState('')
+  const captcha = useTextCaptcha(isOpen)
 
   useEffect(() => {
     let active = true
@@ -57,6 +60,12 @@ function CareerModal({ isOpen, onClose }) {
       return
     }
 
+    if (!captcha.captchaId || !captcha.captchaText.trim()) {
+      setCaptchaError('Please enter the characters shown in the image.')
+      setIsSubmitting(false)
+      return
+    }
+
     try {
       const fullPhone = `${selectedCountry.code} ${formData.phone.trim()}`
       const submitData = new FormData()
@@ -68,11 +77,14 @@ function CareerModal({ isOpen, onClose }) {
       if (formData.resume) {
         submitData.append('resume', formData.resume)
       }
+      submitData.append('captchaId', captcha.captchaId)
+      submitData.append('captchaText', captcha.captchaText.trim())
 
       const response = await api.post(endpoints.APPLICATIONS, submitData)
 
       if (response?.alreadyApplied) {
         setIsSubmitting(false)
+        captcha.refresh()
         setSubmissionFeedback({
           type: 'in_progress',
           title: 'Application In Progress',
@@ -97,6 +109,8 @@ function CareerModal({ isOpen, onClose }) {
       })
       setSelectedCountry(countries[0])
       setPhoneError('')
+      setCaptchaError('')
+      captcha.refresh()
 
       setTimeout(() => {
         onClose()
@@ -113,6 +127,7 @@ function CareerModal({ isOpen, onClose }) {
         ))
 
       if (isAlreadyApplied) {
+        captcha.refresh()
         setSubmissionFeedback({
           type: 'in_progress',
           title: 'Application In Progress',
@@ -122,6 +137,12 @@ function CareerModal({ isOpen, onClose }) {
         })
       } else {
         console.warn('Error submitting application:', error?.message || error)
+        if (isCaptchaError(error)) {
+          setCaptchaError(error.message)
+          captcha.refresh()
+        } else if (!String(error?.message || '').toLowerCase().includes('validation failed')) {
+          captcha.refresh()
+        }
         setSubmissionFeedback({
           type: 'error',
           title: 'Submission Notice',
@@ -517,9 +538,26 @@ function CareerModal({ isOpen, onClose }) {
                         />
                       </div>
                     </div>{' '}
+                    <TextCaptcha
+                      id="career-modal-captcha"
+                      svg={captcha.svg}
+                      value={captcha.captchaText}
+                      onChange={(text) => {
+                        captcha.setCaptchaText(text)
+                        if (captchaError) setCaptchaError('')
+                      }}
+                      onRefresh={() => {
+                        setCaptchaError('')
+                        captcha.refresh()
+                      }}
+                      loading={captcha.loading}
+                      loadError={captcha.loadError}
+                      error={captchaError}
+                      disabled={isSubmitting}
+                    />
                     <motion.button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || captcha.loading || !captcha.captchaId || !captcha.captchaText.trim()}
                       whileHover={{
                         scale: isSubmitting ? 1 : 1.02,
                       }}

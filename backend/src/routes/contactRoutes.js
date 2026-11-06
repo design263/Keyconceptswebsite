@@ -14,6 +14,7 @@ import {
 } from "../controllers/contactController.js";
 import { protect } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
+import { verifyCaptcha } from "../middlewares/verifyCaptcha.js";
 
 const router = Router();
 
@@ -24,8 +25,11 @@ router.post(
     body("email").isEmail(),
     body("subject").notEmpty(),
     body("message").notEmpty(),
+    body("captchaId").trim().notEmpty(),
+    body("captchaText").trim().notEmpty(),
   ],
   validate,
+  verifyCaptcha,
   createContactLead
 );
 

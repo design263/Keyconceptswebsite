@@ -6,6 +6,7 @@ import { Award, Pencil, Trash2, Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import '@/styles/theme.css'
 import { api, endpoints } from '@/lib/api'
+import { showConfirmModal } from '@/components/info-modal'
 import { AdminCustomSelect, inputCls } from '../components/AdminCustomSelect'
 import { AdminTable } from '../components/AdminTable'
 
@@ -406,7 +407,11 @@ export default function AdminCaseStudiesPage() {
                 <button
                   title="Delete Case Study"
                   onClick={async () => {
-                    if (!window.confirm(`Are you sure you want to delete "${caseStudy.title}"?`)) return
+                    const confirmed = await showConfirmModal(
+                      `Are you sure you want to delete "${caseStudy.title}"?`,
+                      { title: 'Delete case study' }
+                    )
+                    if (!confirmed) return
                     try {
                       await api.delete(endpoints.CASE_STUDY_BY_ID(caseStudy._id), token)
                       toast.success('Case study deleted successfully')

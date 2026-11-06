@@ -7,6 +7,8 @@ export async function submitJobApplication({
   phone,
   coverLetter,
   resumeFile,
+  captchaId,
+  captchaText,
 }) {
   if (!jobId) {
     throw new Error('Please select a job to apply for.')
@@ -20,12 +22,18 @@ export async function submitJobApplication({
     throw new Error('Resume file is required.')
   }
 
+  if (!captchaId || !captchaText?.trim()) {
+    throw new Error('Please enter the characters shown in the image.')
+  }
+
   const formData = new FormData()
   formData.append('jobId', String(jobId))
   formData.append('fullName', fullName.trim())
   formData.append('email', email.trim())
   formData.append('phone', phone.trim())
   formData.append('coverLetter', coverLetter.trim())
+  formData.append('captchaId', captchaId)
+  formData.append('captchaText', captchaText.trim())
   formData.append('resume', resumeFile)
 
   return api.post(endpoints.APPLICATIONS, formData)

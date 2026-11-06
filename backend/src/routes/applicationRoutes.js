@@ -14,6 +14,7 @@ import {
 import { protect } from "../middlewares/auth.js";
 import { uploadResume } from "../middlewares/upload.js";
 import { validate } from "../middlewares/validate.js";
+import { verifyCaptcha } from "../middlewares/verifyCaptcha.js";
 
 const router = Router();
 
@@ -26,8 +27,11 @@ router.post(
     body("email").isEmail(),
     body("phone").notEmpty(),
     body("coverLetter").notEmpty(),
+    body("captchaId").trim().notEmpty(),
+    body("captchaText").trim().notEmpty(),
   ],
   validate,
+  verifyCaptcha,
   createApplication
 );
 router.get("/", protect, listApplications);

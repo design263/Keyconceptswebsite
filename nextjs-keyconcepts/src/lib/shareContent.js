@@ -1,3 +1,5 @@
+import { showInfoModal } from '@/components/info-modal'
+
 export const shareContent = async (title, text, url) => {
     try {
       if (navigator.share) {
@@ -8,9 +10,12 @@ export const shareContent = async (title, text, url) => {
         });
       } else {
         await navigator.clipboard.writeText(url);
-        alert('Link copied to clipboard');
+        showInfoModal('Link copied to clipboard', {
+          title: 'Link copied',
+          variant: 'success',
+        });
       }
     } catch (error) {
-      console.error('Error sharing:', error);
+      console.warn('Error sharing:', error);
     }
   };
