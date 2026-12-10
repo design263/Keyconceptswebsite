@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { ImageWithFallback } from '@/components/figma/ImageWithFallback'
 import { useState, useEffect, useRef } from 'react'
+import { useBookDemoModal } from '@/context/book-demo-modal-context'
 
 function AnimatedCounter({
   value,
@@ -296,6 +297,7 @@ const campaignTypes = [
 ]
 
 function ElectionMobilizationPage() {
+  const { openDemoModal } = useBookDemoModal()
   const [activeTab, setActiveTab] = useState(coreFeatures[0].id)
   const activeFeature = coreFeatures.find((f) => f.id === activeTab) || coreFeatures[0]
 
@@ -982,19 +984,20 @@ function ElectionMobilizationPage() {
                 Book a Demo Today and see how our platform can transform your campaign operations, amplify your reach, and drive voter engagement like never before.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <motion.a
-                  href="/contact"
+                <motion.button
+                  type="button"
+                  onClick={() => openDemoModal('Election Mobilization Platform')}
                   whileHover={{
                     scale: 1.05,
                   }}
                   whileTap={{
                     scale: 0.95,
                   }}
-                  className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-white text-[#f1592a] rounded-full shadow-2xl hover:shadow-white/50 transition-all flex items-center justify-center space-x-2 font-semibold"
+                  className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-white text-[#f1592a] rounded-full shadow-2xl hover:shadow-white/50 transition-all flex items-center justify-center space-x-2 font-semibold cursor-pointer"
                 >
                   <span className="text-sm md:text-md font-semibold">Book a Demo</span>
                   <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-                </motion.a>
+                </motion.button>
                 <motion.a
                   href="/contact"
                   whileHover={{

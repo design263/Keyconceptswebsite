@@ -29,7 +29,7 @@ export default function CaseStudiesList({ caseStudies = [] }) {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {visibleCases.map((caseStudy) => (
           <div className="group" key={caseStudy.id}>
-            <Link href={`/case-study/${caseStudy.slug}`} className="block h-full">
+            <Link href={`/insights/case-studies/${caseStudy.slug}`} className="block h-full">
               <div className="h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col">
                 <div className="relative h-56 overflow-hidden">
                   <ImageWithFallback

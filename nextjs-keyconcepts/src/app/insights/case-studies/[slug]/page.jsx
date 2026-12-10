@@ -1,14 +1,14 @@
 import { notFound } from 'next/navigation'
 import { CaseStudyDetail } from '@/components/case-study-detail'
 import { JsonLd } from '@/components/json-ld'
-import { createPageMetadata, SITE_URL } from '@/lib/seo'
+import { createPageMetadata } from '@/lib/seo'
 import { articleSchema, breadcrumbSchema } from '@/lib/structured-data'
 import { getCaseStudyBySlug } from '@/lib/content-api'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
-  const { id: slug } = await params
+  const { slug } = await params
   const caseStudy = await getCaseStudyBySlug(slug)
 
   if (!caseStudy) {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
   return createPageMetadata('insights-case-studies', {
     title: `${caseStudy.title} Case Study`,
     description: caseStudy.challenge,
-    path: `/case-study/${slug}`,
+    path: `/insights/case-studies/${slug}`,
     type: 'article',
     image: caseStudy.image,
     keywords,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function CaseStudyDetailPage({ params }) {
-  const { id: slug } = await params
+  const { slug } = await params
   const caseStudy = await getCaseStudyBySlug(slug)
 
   if (!caseStudy) {
@@ -51,7 +51,7 @@ export default async function CaseStudyDetailPage({ params }) {
           breadcrumbSchema([
             { name: 'Home', url: '/' },
             { name: 'Case Studies', url: '/insights/case-studies' },
-            { name: caseStudy.title, url: `/case-study/${slug}` },
+            { name: caseStudy.title, url: `/insights/case-studies/${slug}` },
           ]),
         ]}
       />

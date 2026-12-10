@@ -39,7 +39,7 @@ async function getBlogRoutes() {
     return list
       .filter((post) => post?.slug)
       .map((post) => ({
-        url: `${SITE_URL}/blog/${post.slug}`,
+        url: `${SITE_URL}/insights/trends/${post.slug}`,
         lastModified: new Date(post.updatedAt || post.publishedAt || post.createdAt || Date.now()),
         changeFrequency: 'monthly',
         priority: 0.7,
@@ -63,7 +63,7 @@ async function getCaseStudyRoutes() {
     return list
       .filter((study) => study?.slug)
       .map((study) => ({
-        url: `${SITE_URL}/case-study/${study.slug}`,
+        url: `${SITE_URL}/insights/case-studies/${study.slug}`,
         lastModified: new Date(study.updatedAt || study.publishedAt || study.createdAt || Date.now()),
         changeFrequency: 'monthly',
         priority: 0.7,

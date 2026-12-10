@@ -414,17 +414,17 @@ function ContactPage() {
                         htmlFor="service"
                         className="block text-sm font-medium text-gray-700 mb-2"
                       >
-                        What Can We Help With? <span className="text-red-500">*</span>
+                        What Can We Help With?
                       </label>
                       <select
                         id="service"
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
-                        required
                         className="appearance-none w-full px-4 py-3.5 pr-12 rounded-lg border border-gray-200 focus:border-[#f1592a] focus:outline-none transition-colors text-base text-gray-800"
                       >
-                        <option value="" className="text-base">Select a service..</option>
+                        <option value="" className="text-base">Select a service (optional)</option>
+                        <option value="New Project / General Inquiry" className="text-base">New Project / General Inquiry</option>
                         <option value="Visitorz Management System" className="text-base">Visitorz Management System</option>
                         <option value="Younited Communities" className="text-base">Younited Communities</option>
                         <option value="Claim Genie" className="text-base">Claim Genie</option>

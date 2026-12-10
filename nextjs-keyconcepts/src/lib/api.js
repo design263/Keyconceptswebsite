@@ -113,6 +113,25 @@ export const endpoints = {
   CASE_STUDIES: '/case-studies',
   CASE_STUDY_BY_ID: (id) => `/case-studies/${id}`,
   CASE_STUDY_BY_SLUG: (slug) => `/case-studies/slug/${slug}`,
+
+  // Testimonials
+  TESTIMONIALS: '/testimonials',
+  TESTIMONIAL_BY_ID: (id) => `/testimonials/${id}`,
+
+  // FAQs
+  FAQS: '/faqs',
+  FAQ_BY_ID: (id) => `/faqs/${id}`,
+
+  // Demo Bookings & Availability
+  DEMO_BOOKINGS: '/demo-bookings',
+  DEMO_BOOKING_SLOTS: '/demo-bookings/slots',
+  DEMO_BOOKING_BY_ID: (id) => `/demo-bookings/${id}`,
+  DEMO_BOOKING_RESCHEDULE: (id) => `/demo-bookings/${id}/reschedule`,
+  DEMO_BOOKING_CANCEL: (id) => `/demo-bookings/${id}/cancel`,
+  DEMO_BOOKING_RETRY: (id) => `/demo-bookings/${id}/retry-delivery`,
+  DEMO_AVAILABILITY: '/demo-availability',
+  DEMO_CONTACTS: '/demo-contacts',
+  DEMO_CONTACT_BY_ID: (id) => `/demo-contacts/${id}`,
   
   // Applications
   APPLICATIONS: '/applications',

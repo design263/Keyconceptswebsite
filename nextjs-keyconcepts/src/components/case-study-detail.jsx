@@ -2,7 +2,7 @@
 
 import LayoutWrapper from '@/components/layout-wrapper'
 import { motion } from 'framer-motion'
-import { ArrowLeft, TrendingUp, ExternalLink } from 'lucide-react'
+import { ArrowLeft, TrendingUp, ExternalLink, ChevronRight } from 'lucide-react'
 import { ImageWithFallback } from '@/components/figma/ImageWithFallback'
 import Link from 'next/link'
 
@@ -15,8 +15,21 @@ export function CaseStudyDetail({ caseStudy }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="my-8"
+            className="my-8 space-y-4"
           >
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+              <Link href="/" className="hover:text-[#f1592a] transition-colors">
+                Home
+              </Link>
+              <ChevronRight size={14} className="text-gray-400" />
+              <Link href="/insights/case-studies" className="hover:text-[#f1592a] transition-colors">
+                Case Studies
+              </Link>
+              <ChevronRight size={14} className="text-gray-400" />
+              <span className="text-gray-900 font-medium truncate max-w-xs sm:max-w-md">
+                {caseStudy.title}
+              </span>
+            </nav>
             <Link
               href="/insights/case-studies"
               className="inline-flex items-center text-gray-600 hover:text-[#f1592a] transition-colors"

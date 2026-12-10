@@ -27,7 +27,7 @@ export function PortfolioSectionClient({ studies = [] }) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {studies.map((study, idx) => {
-            const studyLink = study.link || `/case-study/${study.slug || study.id}`
+            const studyLink = study.link || `/insights/case-studies/${study.slug || study.id}`
             return (
               <motion.div
                 key={study.id}

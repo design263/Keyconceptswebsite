@@ -180,7 +180,7 @@ export const pageSeo = {
       'Discover how we helped a leading Indian LegalTech platform automate legal document draft creation, dynamically calculate state-wise stamp duty, and integrate Aadhaar e-signing.',
     keywords:
       'legaltech case study, document automation, online stamp duty, aadhaar e-sign integration, automated clause builder, legal documentation India',
-    path: '/case-study/legaltech',
+    path: '/insights/case-studies/legaltech',
   },
   'case-study-brand-central': {
     title: {
@@ -190,7 +190,7 @@ export const pageSeo = {
       'Discover how we engineered a unified marketplace dashboard for Brand Central to synchronize inventory, automate product listings, and scale sales growth.',
     keywords:
       'ecommerce case study, marketplace integration, inventory sync, product listing automation, multi-channel selling, Brand Central',
-    path: '/case-study/brand-central',
+    path: '/insights/case-studies/brand-central',
   },
   'case-study-custom-erp': {
     title: {
@@ -200,7 +200,7 @@ export const pageSeo = {
       'Read how we scaled operations for a chemical manufacturer using a custom-engineered Odoo ERP connecting sales, inventory, production, and exports.',
     keywords:
       'erp case study, custom erp development, chemical manufacturing software, odoo customization Surat, export documentation automation',
-    path: '/case-study/custom-erp',
+    path: '/insights/case-studies/custom-erp',
   },
   'visitor-management': {
     title: {

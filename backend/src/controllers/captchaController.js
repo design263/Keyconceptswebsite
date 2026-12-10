@@ -6,8 +6,7 @@ export const createCaptcha = (req, res) => {
     size: 5,
     ignoreChars: "0oO1ilI",
     noise: 2,
-    color: true,
-    background: "#f8fafc",
+    color: false,
     width: 180,
     height: 50,
   });

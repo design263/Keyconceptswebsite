@@ -8,7 +8,7 @@ import { getBlogPostBySlug } from '@/lib/content-api'
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
-  const { id: slug } = await params
+  const { slug } = await params
   const post = await getBlogPostBySlug(slug)
 
   if (!post) {
@@ -18,18 +18,18 @@ export async function generateMetadata({ params }) {
     }
   }
 
-  return createPageMetadata('blog', {
+  return createPageMetadata('insights-trends', {
     title: post.title,
     description: post.excerpt,
-    path: `/blog/${slug}`,
+    path: `/insights/trends/${slug}`,
     type: 'article',
     image: post.image,
     keywords: [...(post.tags || []), post.category, 'blog', 'industry trends'].join(', '),
   })
 }
 
-export default async function BlogPostPage({ params }) {
-  const { id: slug } = await params
+export default async function TrendPostPage({ params }) {
+  const { slug } = await params
   const post = await getBlogPostBySlug(slug)
 
   if (!post) {
@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }) {
           breadcrumbSchema([
             { name: 'Home', url: SITE_URL },
             { name: 'Industry Trends', url: `${SITE_URL}/insights/trends` },
-            { name: post.title, url: `${SITE_URL}/blog/${slug}` },
+            { name: post.title, url: `${SITE_URL}/insights/trends/${slug}` },
           ]),
         ]}
       />

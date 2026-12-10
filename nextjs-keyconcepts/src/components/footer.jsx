@@ -54,7 +54,7 @@ function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed">
               Key Concepts Innovations Pvt. Ltd. is a global technology partner focused on
               product-grade software engineering. We build systems that run day-to-day
-              operations—where uptime, clarity, and accountability matter.
+              operations-where uptime, clarity, and accountability matter.
             </p>{' '}
             <div className="flex space-x-4">
               {/* {' '}

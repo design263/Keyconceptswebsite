@@ -81,7 +81,7 @@ function DynamicCaseStudies({ featuredCase, regularCases }) {
     <>
       {featuredCase && (
         <div className="relative group">
-          <Link href={`/case-study/${featuredCase.slug}`} className="block">
+          <Link href={`/insights/case-studies/${featuredCase.slug}`} className="block">
             <div className="relative bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100">
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="relative h-64 md:h-full overflow-hidden">

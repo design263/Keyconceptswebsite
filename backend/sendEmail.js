@@ -52,7 +52,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-export default async function sendEmail({ to, subject, html, attachments = [] }) {
+export default async function sendEmail({ to, cc, subject, html, attachments = [] }) {
   try {
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = Number(process.env.SMTP_PORT || 587);
@@ -82,6 +82,7 @@ export default async function sendEmail({ to, subject, html, attachments = [] })
     const info = await transporter.sendMail({
       from: `"${fromName}" <${fromEmail}>`,
       to,
+      ...(cc ? { cc } : {}),
       subject,
       html,
       attachments,

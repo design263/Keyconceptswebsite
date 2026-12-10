@@ -74,7 +74,12 @@ export function TextCaptcha({
       <div className="flex items-center gap-3">
         <div className="flex h-[50px] min-w-[180px] items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
           {src ? (
-            <img src={src} alt="Characters to type for the security check" className="h-full w-auto" />
+            <img
+              src={src}
+              alt="Characters to type for the security check"
+              className="h-full w-auto select-none"
+              draggable={false}
+            />
           ) : (
             <span className="px-3 text-xs text-gray-500">
               {loading ? 'Loading...' : 'Unavailable'}

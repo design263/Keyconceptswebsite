@@ -40,6 +40,31 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blog/:slug*',
+        destination: '/insights/trends/:slug*',
+        permanent: true,
+      },
+      {
+        source: '/case-study',
+        destination: '/insights/case-studies',
+        permanent: true,
+      },
+      {
+        source: '/case-study/:slug*',
+        destination: '/insights/case-studies/:slug*',
+        permanent: true,
+      },
+      {
+        source: '/vz-console/demo-bookings',
+        destination: '/admin/demo-bookings',
+        permanent: false,
+      },
+      {
+        source: '/vz-console/availability',
+        destination: '/admin/availability',
+        permanent: false,
+      },
+      {
         source: '/odoo-erp',
         destination: '/custom-erp-solutions',
         permanent: true,

@@ -2,25 +2,25 @@ import { createPageMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/json-ld'
 import { articleSchema, breadcrumbSchema } from '@/lib/structured-data'
 
-export const metadata = createPageMetadata('case-study-brand-central')
+export const metadata = createPageMetadata('case-study-custom-erp')
 
-export default function BrandCentralLayout({ children }) {
+export default function CustomERPLayout({ children }) {
   return (
     <>
       <JsonLd
         data={[
           articleSchema(
             {
-              title: 'E-commerce Multi-Channel Retail',
+              title: 'Custom ERP Manufacturing',
               challenge:
-                'Engineered a unified marketplace dashboard for Brand Central to synchronize inventory, automate product listings, and scale sales growth.',
+                'Scaled operations for a chemical manufacturer using a custom-engineered Odoo ERP connecting sales, inventory, production, and exports.',
             },
-            'brand-central',
+            'custom-erp',
           ),
           breadcrumbSchema([
             { name: 'Home', url: '/' },
             { name: 'Case Studies', url: '/insights/case-studies' },
-            { name: 'Brand Central Case Study', url: '/case-study/brand-central' },
+            { name: 'Custom ERP Case Study', url: '/insights/case-studies/custom-erp' },
           ]),
         ]}
       />

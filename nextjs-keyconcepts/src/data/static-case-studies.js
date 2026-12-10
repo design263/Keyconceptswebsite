@@ -4,7 +4,7 @@ export const staticCaseStudies = [
   {
     id: 'brand-central',
     slug: 'brand-central',
-    link: '/case-study/brand-central',
+    link: '/insights/case-studies/brand-central',
     title: 'E-commerce Platform Revolutionizing Retail Experience',
     client: 'Brand Central',
     industry: 'E-Commerce · Marketplace · SaaS Platform',
@@ -22,7 +22,7 @@ export const staticCaseStudies = [
   {
     id: 'custom-erp',
     slug: 'custom-erp',
-    link: '/case-study/custom-erp',
+    link: '/insights/case-studies/custom-erp',
     title: 'Digital Transformation Success: Scaling Operations with Custom ERP',
     client: 'Speciality Chemicals Manufacturer',
     industry: 'Speciality Chemicals · Custom ERP',
@@ -40,7 +40,7 @@ export const staticCaseStudies = [
   {
     id: 'legaltech',
     slug: 'legaltech',
-    link: '/case-study/legaltech',
+    link: '/insights/case-studies/legaltech',
     title: "MVP to Market Leader: Taking India's Legal Documentation Online",
     client: 'LegalTech Startup, India',
     industry: 'LegalTech · eSign · Identity Validation',

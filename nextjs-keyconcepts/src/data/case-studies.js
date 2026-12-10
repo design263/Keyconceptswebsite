@@ -2,7 +2,7 @@ export const caseStudies = [
   {
     id: '1',
     slug: 'custom-erp',
-    link: '/case-study/custom-erp',
+    link: '/insights/case-studies/custom-erp',
     title: 'Digital Transformation Success: Scaling Operations with Custom ERP',
     client: 'Speciality Chemicals Manufacturer',
     industry: 'Speciality Chemicals · Custom ERP',
@@ -30,7 +30,7 @@ export const caseStudies = [
   {
     id: '2',
     slug: 'brand-central',
-    link: '/case-study/brand-central',
+    link: '/insights/case-studies/brand-central',
     title: 'E-commerce Platform Revolutionizing Retail Experience',
     client: 'Brand Central',
     industry: 'E-Commerce · Marketplace · SaaS Platform',
@@ -57,7 +57,7 @@ export const caseStudies = [
   {
     id: '3',
     slug: 'legaltech',
-    link: '/case-study/legaltech',
+    link: '/insights/case-studies/legaltech',
     title: 'MVP to Market Leader: Taking India\'s Legal Documentation Online',
     client: 'LegalTech Startup, India',
     industry: 'LegalTech · eSign · Identity Validation',
@@ -84,7 +84,7 @@ export const caseStudies = [
   {
     id: '4',
     slug: 'cloud-migration',
-    link: '/case-study/cloud-migration',
+    link: '/insights/case-studies/cloud-migration',
     title: 'Cloud Migration Enhancing Business Continuity',
     client: 'GlobalServices Inc',
     industry: 'Financial Services',

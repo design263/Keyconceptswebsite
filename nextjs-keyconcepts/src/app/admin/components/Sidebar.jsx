@@ -17,7 +17,12 @@ import {
   Newspaper,
   Layers,
   UserCheck,
-  LayoutDashboard
+  UserPlus,
+  LayoutDashboard,
+  MessageSquareQuote,
+  HelpCircle,
+  CalendarCheck,
+  CalendarClock
 } from 'lucide-react'
 
 const NavItems = [
@@ -25,8 +30,12 @@ const NavItems = [
   { href: "/admin/jobs", label: "Job Openings", icon: BriefcaseBusiness },
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { href: "/admin/case-studies", label: "Case Studies", icon: Award },
+  { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
   { href: "/admin/applications", label: "Applications", icon: FileSpreadsheet },
   { href: "/admin/leads", label: "Contact Leads", icon: Mail },
+  { href: "/admin/demo-bookings", label: "Demo Bookings", icon: CalendarCheck },
+  { href: "/admin/availability", label: "Demo Availability", icon: CalendarClock },
 ]
 
 const MasterNav = {
@@ -35,6 +44,7 @@ const MasterNav = {
   subItems: [
     { href: "/admin/master/interviewers", label: "Interviewers", icon: Users },
     { href: "/admin/master/lead-assignees", label: "Lead Assignees", icon: UserCheck },
+    { href: "/admin/master/demo-contacts", label: "Demo Contacts", icon: UserPlus },
   ],
 }
 

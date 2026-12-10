@@ -109,7 +109,7 @@ export function softwareApplicationSchema({
 }
 
 export function blogPostingSchema(post, slug) {
-  const url = `${PRODUCTION_SITE_URL}/blog/${slug}`
+  const url = `${PRODUCTION_SITE_URL}/insights/trends/${slug}`
   const published = post.publishedAt
     ? new Date(post.publishedAt).toISOString()
     : post.date
@@ -137,7 +137,7 @@ export function blogPostingSchema(post, slug) {
 }
 
 export function articleSchema(caseStudy, slug) {
-  const url = `${PRODUCTION_SITE_URL}/case-study/${slug}`
+  const url = `${PRODUCTION_SITE_URL}/insights/case-studies/${slug}`
 
   return {
     '@context': 'https://schema.org',

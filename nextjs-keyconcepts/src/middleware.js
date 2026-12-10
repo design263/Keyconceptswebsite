@@ -10,6 +10,7 @@ const REDIRECTS = {
   '/mobile-development': '/',
   '/odoo-erp': '/custom-erp-solutions',
   '/blog': '/insights/trends',
+  '/case-study': '/insights/case-studies',
   '/terms-of-use': '/terms-of-service',
   '/visitor-management-system': 'https://visitorz.io/',
 }
@@ -28,6 +29,24 @@ export function middleware(request) {
     const url = request.nextUrl.clone()
     url.pathname = destination
     return NextResponse.redirect(url, 308)
+  }
+
+  if (pathname.startsWith('/blog/')) {
+    const slug = pathname.slice('/blog/'.length)
+    if (slug) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/insights/trends/${slug}`
+      return NextResponse.redirect(url, 308)
+    }
+  }
+
+  if (pathname.startsWith('/case-study/')) {
+    const slug = pathname.slice('/case-study/'.length)
+    if (slug) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/insights/case-studies/${slug}`
+      return NextResponse.redirect(url, 308)
+    }
   }
 
   if (NOINDEX_PATHS.has(pathname)) {
@@ -58,6 +77,9 @@ export const config = {
     '/odoo-erp',
     '/odoo-erp/:path*',
     '/blog',
+    '/blog/:path*',
+    '/case-study',
+    '/case-study/:path*',
     '/terms-of-use',
     '/cookie-policy',
     '/terms-of-service',

@@ -3,7 +3,7 @@
 import LayoutWrapper from '@/components/layout-wrapper'
 import { AnimatedH1 } from '@/components/animated-h1'
 import { motion } from 'motion/react'
-import { useEnquiryModal } from '@/context/enquiry-modal-context'
+import { useBookDemoModal } from '@/context/book-demo-modal-context'
 import {
   Shield,
   Zap,
@@ -393,7 +393,7 @@ const previewTasks = [
 ]
 
 export default function ClaimGeniePage() {
-  const { openModal } = useEnquiryModal()
+  const { openDemoModal } = useBookDemoModal()
   return (
     <LayoutWrapper>
       <div className="min-h-screen bg-gradient-to-br from-white via-slate-50/50 to-gray-100">
@@ -458,7 +458,7 @@ export default function ClaimGeniePage() {
                   transition={{ delay: 0.5 }}
                   className="flex flex-col items-center sm:items-start sm:flex-row gap-4 mb-8"
                 >
-                  <div onClick={() => openModal('Claim Genie')} className="w-[80%] sm:w-auto cursor-pointer">
+                  <div onClick={() => openDemoModal('Claim Genie')} className="w-[80%] sm:w-auto cursor-pointer">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -1007,7 +1007,7 @@ export default function ClaimGeniePage() {
                   Book a 30-minute demo. We'll walk you through the full platform, show you how it works for your claims team, and answer every question you have - no commitment required.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <div onClick={() => openModal('Claim Genie')} className="w-full sm:w-auto flex justify-center cursor-pointer">
+                  <div onClick={() => openDemoModal('Claim Genie')} className="w-full sm:w-auto flex justify-center cursor-pointer">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}

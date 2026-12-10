@@ -2,7 +2,7 @@
 
 import LayoutWrapper from '@/components/layout-wrapper'
 import { motion } from 'motion/react'
-import { Calendar, Clock, User, ArrowLeft, Share2, Bookmark } from 'lucide-react'
+import { Calendar, Clock, User, ArrowLeft, Share2, Bookmark, ChevronRight } from 'lucide-react'
 import { ImageWithFallback } from '@/components/figma/ImageWithFallback'
 import Link from 'next/link'
 import { shareContent } from '@/lib/shareContent';
@@ -16,6 +16,19 @@ export function BlogPostDetail({ post }) {
 
 
             <div className="max-w-6xl mx-auto">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-6">
+                <Link href="/" className="hover:text-[#f1592a] transition-colors">
+                  Home
+                </Link>
+                <ChevronRight size={14} className="text-gray-400" />
+                <Link href="/insights/trends" className="hover:text-[#f1592a] transition-colors">
+                  Industry Trends
+                </Link>
+                <ChevronRight size={14} className="text-gray-400" />
+                <span className="text-gray-900 font-medium truncate max-w-xs sm:max-w-md">
+                  {post.title}
+                </span>
+              </nav>
               <Link href="/insights/trends">
                 <motion.button
                   whileHover={{ x: -5 }}

@@ -31,7 +31,7 @@ import {
 } from 'lucide-react'
 import { ImageWithFallback } from '@/components/figma/ImageWithFallback'
 import { useState, useEffect, useRef } from 'react'
-import { useEnquiryModal } from '@/context/enquiry-modal-context'
+import { useBookDemoModal } from '@/context/book-demo-modal-context'
 
 function AnimatedCounter({
   value,
@@ -297,7 +297,7 @@ const additionalCapabilities = [
 
 
 function YounitedCommunitiesPage() {
-  const { openModal } = useEnquiryModal()
+  const { openDemoModal } = useBookDemoModal()
 
   return (
     <LayoutWrapper>
@@ -403,7 +403,7 @@ function YounitedCommunitiesPage() {
                   className="flex flex-col sm:flex-row items-center justify-center lg:justify-start lg:items-start gap-4 mb-8"
                 >
                   <motion.button
-                    onClick={() => openModal('Younited Communities')}
+                    onClick={() => openDemoModal('Younited Communities')}
                     whileHover={{
                       scale: 1.05,
                     }}
@@ -953,7 +953,7 @@ function YounitedCommunitiesPage() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <motion.button
-                  onClick={() => openModal('Younited Communities')}
+                  onClick={() => openDemoModal('Younited Communities')}
                   whileHover={{
                     scale: 1.05,
                   }}

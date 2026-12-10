@@ -89,9 +89,9 @@ function AdminCustomSelect({
 
       {isOpen && (
         <ul
-          className={`absolute z-50 left-0 right-0 ${
+          className={`absolute z-50 left-0 ${
             isUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
-          } bg-white border border-gray-200 rounded-md shadow-2xl max-h-56 overflow-y-auto py-1 text-xs custom-scrollbar animate-in fade-in duration-100 divide-y divide-gray-50 min-w-full`}
+          } bg-white border border-gray-200 rounded-md shadow-2xl max-h-56 overflow-y-auto py-1 text-xs custom-scrollbar animate-in fade-in duration-100 divide-y divide-gray-50 w-max min-w-full`}
         >
           {normalizedOptions.length === 0 ? (
             <li className="px-3 py-2 text-xs text-gray-400 text-center">

@@ -33,7 +33,7 @@ import {
   Printer,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useEnquiryModal } from '@/context/enquiry-modal-context'
+import { useBookDemoModal } from '@/context/book-demo-modal-context'
 
 const features = [
   {
@@ -278,7 +278,7 @@ const processSteps = [
 ]
 
 function VisitorManagementPage() {
-  const { openModal } = useEnquiryModal()
+  const { openDemoModal } = useBookDemoModal()
   return (
     <LayoutWrapper>
       <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100">
@@ -381,7 +381,7 @@ function VisitorManagementPage() {
                   }}
                   className="flex flex-col sm:flex-row items-center justify-center lg:justify-start lg:items-start gap-4 mb-8"
                 >
-                  <div onClick={() => openModal('Visitorz Management System')} className="w-[80%] sm:w-auto cursor-pointer">
+                  <div onClick={() => openDemoModal('Visitorz Management System')} className="w-[80%] sm:w-auto cursor-pointer">
                     <motion.button
                       whileHover={{
                         scale: 1.05,
@@ -1374,7 +1374,7 @@ function VisitorManagementPage() {
                   Book a 30-minute demo. We'll walk you through the full platform, show you how it works for your facility type, and answer every question you have - no commitment required.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <div onClick={() => openModal('Visitorz Management System')} className="w-full sm:w-auto flex justify-center cursor-pointer">
+                  <div onClick={() => openDemoModal('Visitorz Management System')} className="w-full sm:w-auto flex justify-center cursor-pointer">
                     <motion.button
                       whileHover={{
                         scale: 1.05,

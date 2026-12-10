@@ -29,7 +29,7 @@ export default function TrendsArticlesList({ posts = [] }) {
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
         {visiblePosts.map((post) => (
           <div className="group" key={post.id}>
-            <Link href={`/blog/${post.slug}`} className="block h-full">
+            <Link href={`/insights/trends/${post.slug}`} className="block h-full">
               <div className="h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col">
                 <div className="relative h-56 overflow-hidden">
                   <ImageWithFallback

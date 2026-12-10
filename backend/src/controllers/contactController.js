@@ -619,6 +619,8 @@ export const getContactLeadFilterOptions = async (req, res) => {
     ]);
 
     const defaultServices = [
+      "New Project / General Inquiry",
+      "General Inquiry",
       "Visitorz Management System",
       "Younited Communities",
       "Claim Genie",
