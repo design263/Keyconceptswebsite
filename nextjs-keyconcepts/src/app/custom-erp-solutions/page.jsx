@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import LayoutWrapper from '@/components/layout-wrapper'
 import { AnimatedH1 } from '@/components/animated-h1'
 import { motion } from 'motion/react'
@@ -480,6 +481,20 @@ function CustomERPPage() {
                   </div>
                 </motion.div>
               ))}
+            </div>
+            <div className="flex flex-wrap justify-center gap-4 mt-10">
+              <Link
+                href="/chemical-manufacturing-erp"
+                className="inline-flex items-center px-5 py-3 rounded-full bg-white border border-gray-200 hover:border-[#f1592a] text-sm font-semibold text-gray-800 hover:text-[#f1592a] transition-colors"
+              >
+                Chemical Manufacturing ERP
+              </Link>
+              <Link
+                href="/textile-erp-software"
+                className="inline-flex items-center px-5 py-3 rounded-full bg-white border border-gray-200 hover:border-[#f1592a] text-sm font-semibold text-gray-800 hover:text-[#f1592a] transition-colors"
+              >
+                AI-Powered Textile ERP
+              </Link>
             </div>
           </div>
         </section>

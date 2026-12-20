@@ -202,14 +202,34 @@ export const pageSeo = {
       'erp case study, custom erp development, chemical manufacturing software, odoo customization Surat, export documentation automation',
     path: '/insights/case-studies/custom-erp',
   },
-  'visitor-management': {
+  'chemical-manufacturing-erp': {
     title: {
-      absolute: 'Visitor Management & Workplace Access Platform | Key Concepts',
+      absolute: 'Chemical Manufacturing ERP Software in India | Key Concepts',
     },
     description:
-      'Visitorz by Key Concepts is an enterprise visitor management and workplace access platform with touchless QR check-in, host alerts, and visitor badge printing.',
+      'Custom ERP for chemical manufacturers: batch and chlorination process records, formulations, lot tracking, QC with COA and export documents. Gujarat, India.',
     keywords:
-      'visitor management system, workplace access platform, visitor check-in app, visitor tracking system, reception management, Visitorz India',
+      'chemical manufacturing ERP, chemical ERP software, ERP for chemical industry, batch process ERP, chlorination process ERP, chemical ERP Gujarat, Odoo ERP for chemical',
+    path: '/chemical-manufacturing-erp',
+  },
+  'textile-erp-software': {
+    title: {
+      absolute: 'AI-Powered Textile ERP Software in Surat | Key Concepts',
+    },
+    description:
+      'AI-powered textile ERP for Surat weavers, processors and traders: yarn and grey stock, job work, dyeing, orders, dispatch and outstanding in one system.',
+    keywords:
+      'textile ERP software, textile ERP Surat, AI textile ERP, ERP for textile industry, weaving ERP software, textile job work software, textile processing ERP',
+    path: '/textile-erp-software',
+  },
+  'visitor-management': {
+    title: {
+      absolute: 'Visitor Management System & Gate Pass | Key Concepts',
+    },
+    description:
+      'Visitorz by Key Concepts: visitor management system with QR check-in, host alerts and badge printing, plus material gate pass management for factories.',
+    keywords:
+      'visitor management system, material gate pass management, gate pass system, returnable gate pass, visitor check-in app, visitor tracking system, Visitorz India',
     path: '/visitor-management',
   },
   'younited-communities': {
